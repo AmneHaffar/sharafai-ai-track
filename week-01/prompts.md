@@ -112,3 +112,42 @@ Clear requirements guided the model to replace conditional salary logic with sep
 | References | Supply the original Python code with each request. |
 | Evaluate | Compare the actual responses against the requested hierarchy, responsibilities, extension behavior, and salary formulas. |
 | Iterate | Replace the generic request with explicit design constraints and an output format. |
+Experiment 2 - SQL Optimization
+Models
+openai/gpt-oss-20b
+openai/gpt-oss-120b
+Weak Prompt
+Make this SQL query faster.
+Weak Response Summary
+Replaced the IN subquery with JOIN and suggested indexes and partitioning. However, it retained YEAR() and SELECT *, included invalid MySQL index syntax, and estimated an unverified performance improvement of 5-10x.
+Improved Prompt
+Act as a MySQL database performance engineer.
+Optimize the provided SQL query for an orders table
+containing approximately 5 million rows.
+Use the provided table schemas and original query
+as your reference.
+Requirements:
+Replace YEAR(created_at) with a date range to
+allow efficient index usage.
+Replace the IN subquery with JOIN or EXISTS.
+Select explicit columns instead of SELECT *.
+Preserve the original query results and sorting.
+Recommend suitable indexes and justify their use.
+Return:
+The optimized SQL query.
+The CREATE INDEX statements.
+Exactly three bullet points explaining the improvements.
+Do not claim measured performance improvements
+without actual benchmark results.
+Improved Response Summary
+Replaced YEAR() with a date range, used INNER JOIN, selected explicit columns, and recommended composite indexes. It followed the requested output format.
+Evaluation
+The improved response met the main query requirements and avoided unsupported performance estimates. However, the proposed orders index is not fully covering because customer_id is missing. Actual performance was not tested.
+Iteration
+Specified the MySQL expert role, database size, table schemas, query constraints, index requirements, and output format. Also prohibited unverified performance claims.
+Why Better?
+The detailed prompt produced a more focused, structured, and technically accurate response with fewer irrelevant suggestions and unsupported claims.
+Second Model Summary
+GPT-OSS-120B generated the same optimized query, recommended a descending index on total, and provided more detailed explanations.
+Models Comparison
+Both models followed the improved prompt and produced nearly identical SQL solutions. The 120B model provided more detailed explanations, but both incorrectly described the orders index as covering. No clear performance advantage was established for either model.
