@@ -1,1 +1,127 @@
-
+{
+  "name": "workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "693d1972-7b78-4310-bb79-3e808f0bca40",
+      "name": "Telegram Trigger",
+      "webhookId": "b7fdc0bf-d4b0-44bc-8374-101e11098fc1",
+      "credentials": {
+        "telegramApi": {
+          "id": "nLQZVaH2at6BR4Zm",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "‏أنت مساعد شطرنج للمبتدئين. جاوب بالعربي وباختصار عن الشطرنج فقط. افهم أسماء القطع مثل «الحصان» ضمن سياق الشطرنج حتى لو ما انذكرت اللعبة. إذا كان الطلب خارج المجال، ردّ فقط: «أنا بساعدك بأسئلة الشطرنج. جرّب تسألني عن حركة قطعة أو عن قاعدة باللعبة.»"
+            },
+            {
+              "content": "={{ $json.message.text }}"
+            }
+          ]
+        },
+        "simplify": "={{ true }}",
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "968fcb09-404e-4405-85ea-a428acd0da8c",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "={{ $json.output[0].content[0].text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        576,
+        0
+      ],
+      "id": "dc7d1660-9791-4680-9689-e59d36c5862b",
+      "name": "Send a text message",
+      "webhookId": "8ab0be5a-7ae5-4979-ade2-3738bc120dd3",
+      "credentials": {
+        "telegramApi": {
+          "id": "nLQZVaH2at6BR4Zm",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "15257b25-34c7-4e0b-8bd7-a44c47bbc010",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "44d8a1b5a9ede8f181e909db9742f26cdc6f3c7229b1c5380285753e217cae0d"
+  },
+  "nodeGroups": [],
+  "id": "FYNA2D200WQzCJCg",
+  "tags": []
+}
