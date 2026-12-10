@@ -114,6 +114,7 @@ Clear requirements guided the model to replace conditional salary logic with sep
 | Iterate | Replace the generic request with explicit design constraints and an output format. |
 
 
+
 Experiment 2 - SQL Optimization
 Models
 openai/gpt-oss-20b
